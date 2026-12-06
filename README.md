@@ -1,4 +1,26 @@
-# Colab CLI
+# Colab CLIimport random
+
+def guess_the_number():
+    number_to_guess = random.randint(1, 100)
+    attempts = 0
+    print("મેં 1 થી 100 ની વચ્ચે એક નંબર વિચાર્યો છે.")
+    
+    while True:
+        try:
+            user_guess = int(input("તમારો અંદાજ લગાવો: "))
+            attempts += 1
+            if user_guess < number_to_guess:
+                print("ખૂબ નાનો અંદાજ છે! મોટો નંબર ટ્રાય કરો.")
+            elif user_guess > number_to_guess:
+                print("ખૂબ મોટો અંદાજ છે! નાનો નંબર ટ્રાય કરો.")
+            else:
+                print(f"અભિનંદન! તમે {attempts} પ્રયાસોમાં સાચો નંબર શોધી લીધો.")
+                break
+        except ValueError:
+            print("કૃપા કરીને માત્ર સાચો નંબર જ દાખલ કરો.")
+
+guess_the_number()
+
 
 A command-line interface for Google Colab. Provision high-performance CPU, GPU, and TPU runtimes, execute local code, manage remote files, and orchestrate automated cloud pipelines — directly from your terminal.
 
